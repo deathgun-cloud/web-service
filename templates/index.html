@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система хранения графических изображений</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Система хранения графических изображений</h1>
+            <div class="header-actions">
+                <!-- Кнопки для неавторизованных пользователей -->
+                <div id="authButtons" class="auth-buttons">
+                    <button id="loginBtn" class="btn btn-secondary">Войти</button>
+                    <button id="registerBtn" class="btn btn-primary">Регистрация</button>
+                </div>
+                
+                <!-- Кнопки для авторизованных пользователей -->
+                <div id="userActions" class="user-actions" style="display: none;">
+                    <span id="userGreeting" class="user-greeting">Добро пожаловать!</span>
+                    <button id="addPhotoBtn" class="btn btn-primary">
+                        <span class="icon">+</span>
+                        Добавить фото
+                    </button>
+                    <button id="logoutBtn" class="btn btn-secondary">Выйти</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <!-- Форма регистрации -->
+            <div id="registerModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Регистрация</h2>
+                        <span class="close">&times;</span>
+                    </div>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="regUsername">Логин:</label>
+                            <input type="text" id="regUsername" name="username" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email:</label>
+                            <input type="email" id="regEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Пароль:</label>
+                            <input type="password" id="regPassword" name="password" required minlength="8">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPasswordConfirm">Подтверждение пароля:</label>
+                            <input type="password" id="regPasswordConfirm" name="password_confirm" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regFirstName">Имя (необязательно):</label>
+                            <input type="text" id="regFirstName" name="first_name">
+                        </div>
+                        <div class="form-group">
+                            <label for="regLastName">Фамилия (необязательно):</label>
+                            <input type="text" id="regLastName" name="last_name">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelRegisterBtn">Отмена</button>
+                            <button type="submit" class="btn btn-primary" id="submitRegisterBtn">Зарегистрироваться</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Форма входа -->
+            <div id="loginModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Вход в систему</h2>
+                        <span class="close">&times;</span>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginUsername">Логин:</label>
+                            <input type="text" id="loginUsername" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Пароль:</label>
+                            <input type="password" id="loginPassword" name="password" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelLoginBtn">Отмена</button>
+                            <button type="submit" class="btn btn-primary" id="submitLoginBtn">Войти</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Форма быстрого редактирования названия -->
+            <div id="editNameModal" class="modal">
+                <div class="modal-content modal-small">
+                    <div class="modal-header">
+                        <h2>Изменить название</h2>
+                        <span class="close">&times;</span>
+                    </div>
+                    <form id="editNameForm">
+                        <div class="form-group">
+                            <label>Название:</label>
+                            <input type="text" id="editPhotoName" name="name" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelEditNameBtn">Отмена</button>
+                            <button type="submit" class="btn btn-primary" id="saveNameBtn">Сохранить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Форма загрузки фото -->
+            <div id="uploadModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modalTitle">Добавить фотографию</h2>
+                        <span class="close">&times;</span>
+                    </div>
+                    <form id="photoForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label>Наименование:</label>
+                            <input type="text" id="photoName" name="name" required>
+                        </div>
+                        <div class="form-group file-upload-group">
+                            <label id="photoFileLabel">Изображение:</label>
+                            <input type="file" id="photoFile" name="image" accept="image/*" required>
+                            <div class="file-info">
+                                <small>Поддерживаемые форматы: JPG, JPEG, PNG, GIF. Максимальный размер: 10MB</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelBtn">Отмена</button>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">Сохранить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Модальное окно для просмотра фото -->
+            <div id="viewModal" class="modal">
+                <div class="modal-content modal-large">
+                    <div class="modal-header">
+                        <h2 id="viewModalTitle">Просмотр фотографии</h2>
+                        <div class="modal-actions">
+                            <button id="editPhotoBtn" class="btn btn-small btn-secondary">Редактировать</button>
+                            <button id="deletePhotoBtn" class="btn btn-small btn-danger">Удалить</button>
+                        </div>
+                        <span class="close">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div id="fullImageContainer" class="full-image-container">
+                            <img id="fullImage" src="" alt="">
+                        </div>
+                        <div class="photo-info">
+                            <p><strong>Название:</strong> <span id="photoNameDisplay"></span></p>
+                            <p><strong>Дата создания:</strong> <span id="photoDateDisplay"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контент для неавторизованных пользователей -->
+            <div id="guestContent" class="guest-content">
+                <div class="welcome-section">
+                    <h2>Добро пожаловать в систему хранения изображений!</h2>
+                    <p>Для начала работы необходимо войти в систему или зарегистрироваться.</p>
+                    <div class="welcome-actions">
+                        <button class="btn btn-primary" onclick="document.getElementById('registerBtn').click()">
+                            Создать аккаунт
+                        </button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('loginBtn').click()">
+                            Войти
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Галерея изображений -->
+            <div id="photosSection" class="photos-section" style="display: none;">
+                <div class="gallery-header">
+                    <h2>Галерея изображений</h2>
+                </div>
+
+                <div id="loadingSpinner" class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Загрузка...</p>
+                </div>
+                
+                <!-- Таблица фотографий -->
+                <div id="photosTableContainer" class="photos-table-container">
+                    <table id="photosTable" class="photos-table">
+                        <thead>
+                            <tr>
+                                <th class="col-thumbnail">МИНИАТЮРА</th>
+                                <th class="col-name">НАЗВАНИЕ</th>
+                                <th class="col-actions">ДЕЙСТВИЯ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="photosTableBody">
+                            <!-- Строки с фотографиями будут добавлены через JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-icon">🖼️</div>
+                    <h3>Пока нет фотографий</h3>
+                    <p>Добавьте первую фотографию, нажав кнопку "Добавить фото"</p>
+                </div>
+
+                <!-- Пагинация -->
+                <div id="pagination" class="pagination"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notifications" class="notifications"></div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
